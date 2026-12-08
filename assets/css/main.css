@@ -4687,3 +4687,116 @@ input, select, textarea {
 		}
 
 	}
+/* Compact contact icons */
+#footer > section.contact-links {
+	padding: 1.5rem;
+	text-align: center;
+}
+
+#footer .contact-links ul.icons {
+	margin: 0;
+}
+
+/* Page links stay at the top right instead of above the content. */
+@media screen and (min-width: 981px) {
+	#nav {
+		position: fixed;
+		top: 0;
+		right: 0;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		margin: 0;
+		padding: 0.75rem 1.5rem;
+		background: rgba(30, 37, 45, 0.95);
+		z-index: 1000;
+	}
+
+	#nav ul.links {
+		justify-content: flex-end;
+	}
+
+	#nav ul.links li a {
+		padding: 0 1rem;
+		line-height: 3rem;
+	}
+
+	#nav ul.links li.active {
+		background: transparent;
+	}
+
+	#nav ul.links li.active a {
+		color: #ffffff;
+		text-decoration: underline;
+		text-underline-offset: 0.5rem;
+	}
+
+	#intro + #header + #nav {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+.home #intro {
+	justify-content: center;
+	padding-top: 7rem;
+}
+
+.home #intro + #header {
+	height: 0;
+	padding: 0;
+	margin: 0;
+	visibility: hidden;
+}
+
+.home #main {
+	scroll-margin-top: 6rem;
+}
+
+#main > .page-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Shared rows keep images aligned even when a card heading wraps. */
+#main > .page-cards > article {
+	width: auto;
+	min-width: 0;
+	padding: 3rem 2rem;
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-row: span 4;
+	border: 0;
+}
+
+.page-cards h2 {
+	overflow-wrap: anywhere;
+}
+
+#main > .page-cards > article + article {
+	border-left: solid 2px #eeeeee;
+}
+
+.page-cards .image img {
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.page-cards .actions {
+	margin-top: auto;
+}
+
+@media screen and (max-width: 980px) {
+	#main > .page-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#main > .page-cards > article + article {
+		border-left: 0;
+		border-top: solid 2px #eeeeee;
+	}
+}
+
+.home #intro + #header .logo {
+	display: none;
+}
